@@ -126,17 +126,44 @@ function drawBackground() {
 }
 
 function drawHouse(h) {
-  const side = h.side;
-  const x = side < 0 ? h.offset : road.right+22+h.offset;
+  const leftSide = h.side < 0;
   const y = h.y;
-  const w=80,hgt=68;
-  pxRect(x,y+18,w,hgt,'#31425a');
-  pxRect(x+5,y+23,w-10,hgt-23,h.variant ? '#a66a45':'#d69a58');
-  pxRect(x-4,y+10,w+8,20,h.variant ? '#c74e54':'#5d78a3');
-  pxRect(x+8,y+30,18,18,'#20283a'); pxRect(x+11,y+33,12,12,'#8ec9ce');
-  pxRect(x+48,y+30,20,30,'#50383a');
-  pxRect(x+52,y+34,12,26,'#3c2d33');
-  pxRect(x-7,y+82,w+14,7,'#4f7550');
+  const wallX = leftSide ? 22 : W - 62;
+  const wallColor = h.variant ? '#b9794e' : '#e5b968';
+  const roofColor = h.variant ? '#d95159' : '#537fb0';
+  const roofTipX = leftSide ? wallX - 22 : wallX + 62;
+  const wallOuterX = leftSide ? wallX : wallX + 36;
+
+  // Tall side elevation: footprint and foundation run along the vertical road.
+  pxRect(wallX + 4, y + 8, 36, 98, '#30354b');
+  pxRect(wallX, y + 4, 36, 98, wallColor);
+  pxRect(wallOuterX, y + 4, 5, 98, '#7f5745');
+  pxRect(wallX + 2, y + 100, 34, 7, '#c7b18a');
+
+  // A conspicuous gable projects sideways, away from the road (mirrored per verge).
+  ctx.fillStyle = '#30354b';
+  ctx.beginPath();
+  ctx.moveTo(wallOuterX, y);
+  ctx.lineTo(roofTipX + (leftSide ? -3 : 3), y + 54);
+  ctx.lineTo(wallOuterX, y + 110);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = roofColor;
+  ctx.beginPath();
+  ctx.moveTo(wallOuterX, y + 5);
+  ctx.lineTo(roofTipX, y + 54);
+  ctx.lineTo(wallOuterX, y + 105);
+  ctx.closePath();
+  ctx.fill();
+  pxRect(leftSide ? roofTipX - 2 : wallOuterX, y + 51, 6, 7, '#f3d886');
+
+  // Windows and door follow the long wall, making the side-on orientation unmistakable.
+  pxRect(wallX + 9, y + 17, 16, 20, '#28334a');
+  pxRect(wallX + 12, y + 20, 10, 14, '#9de0df');
+  pxRect(wallX + 9, y + 48, 16, 20, '#28334a');
+  pxRect(wallX + 12, y + 51, 10, 14, '#9de0df');
+  pxRect(wallX + 8, y + 77, 20, 23, '#5a3b3b');
+  pxRect(wallX + 23, y + 88, 3, 3, '#ffe29a');
 }
 
 function drawCar(x,y,w,h,color) {
