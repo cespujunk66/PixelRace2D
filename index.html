@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17152b">
+  <title>Pixel Rally</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" width="480" height="720" aria-label="Gioco di corse Pixel Rally"></canvas>
+
+    <section id="intro" class="overlay active">
+      <div class="panel intro-panel">
+        <p class="eyebrow">ARCADE HIGHWAY</p>
+        <h1>PIXEL<br><span>RALLY</span></h1>
+        <div class="road-mark"></div>
+        <p class="tagline">Schiva il traffico. Spingi a tavoletta.</p>
+        <button id="startButton" class="primary-button"><span>START</span><b>▶</b></button>
+        <div class="controls">
+          <div><kbd>←</kbd><kbd>→</kbd><small>STERZARE</small></div>
+          <div><kbd>↑</kbd><small>ACCELERA</small></div>
+          <div><kbd>↓</kbd><small>FRENA</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameOver" class="overlay">
+      <div class="panel gameover-panel">
+        <p class="eyebrow">CORSA TERMINATA</p>
+        <h2>CRASH!</h2>
+        <div class="results">
+          <div><small>DISTANZA</small><strong id="finalDistance">0 m</strong></div>
+          <div><small>BEST</small><strong id="bestDistance">0 m</strong></div>
+        </div>
+        <button id="restartButton" class="primary-button"><span>RIPROVA</span><b>↻</b></button>
+      </div>
+    </section>
+
+    <div id="hud" class="hud">
+      <div class="hud-box"><small>VEL</small><strong><span id="speed">0</span><em> KM/H</em></strong></div>
+      <div class="hud-box center"><small>DISTANZA</small><strong><span id="distance">0</span><em> M</em></strong></div>
+      <div class="hud-box right"><small>RECORD</small><strong><span id="best">0</span><em> M</em></strong></div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
